@@ -1,0 +1,42 @@
+import tkinter as tk
+import mysql.connector as sql
+con=sql.connect(host='localhost',user='root',passwd='manager',database='shop_user')
+c1=con.cursor()
+def show_bill():
+    bill=tk.Tk()
+    group=tk.LabelFrame(bill,text='VIEW BILL',pady=100,padx=100)
+    group.pack()
+    bill_no=tk.DoubleVar(bill)
+    tk.Label(group,text='Bill No',bg='yellow').grid(row=1,column=2)
+    tk.Entry(group,textvariable=bill_no).grid(row=1,column=8)
+    def collect():
+        
+        g1=bill_no.get()
+        c1=con.cursor()
+        c1.execute("select * from bill_details where Bill_no={}".format(g1))
+        data=c1.fetchall()
+        count=c1.rowcount
+        for row in data:
+            tk.Label(group,text='Bill NO',bg='green').grid(row=5,column=2)
+            tk.Label(group,text=row[0]).grid(row=5,column=8)
+            tk.Label(group,text='Item NO',bg='green').grid(row=6,column=2)
+            tk.Label(group,text=row[1]).grid(row=6,column=8)
+            tk.Label(group,text='Item Name',bg='green').grid(row=7,column=2)
+            tk.Label(group,text=row[2]).grid(row=7,column=8)
+            tk.Label(group,text='Item Cost',bg='green').grid(row=8,column=2)
+            tk.Label(group,text=row[3]).grid(row=8,column=8)
+            tk.Label(group,text='Quentity',bg='green').grid(row=9,column=2)
+            tk.Label(group,text=row[4]).grid(row=9,column=8)
+            tk.Label(group,text='Total Amount',bg='green').grid(row=10,column=2)
+            tk.Label(group,text=row[5]).grid(row=10,column=8)
+            tk.Label(group,text='Paid Amount',bg='green').grid(row=11,column=2)
+            tk.Label(group,text=row[6]).grid(row=11,column=8)
+            tk.Label(group,text='Dues',bg='green').grid(row=12,column=2)
+            tk.Label(group,text=row[7]).grid(row=12,column=8)
+            tk.Label(group,text='Castermer Name',bg='green').grid(row=13,column=2)
+            tk.Label(group,text=row[8]).grid(row=13,column=8)
+            tk.Label(group,text='Castermer Number',bg='green').grid(row=14,column=2)
+            tk.Label(group,text=row[9]).grid(row=14,column=8)
+    b=tk.Button(group,text='ENTER',command=collect).grid(row=2,column=8)
+    bill.mainloop()
+show_bill()

@@ -1,0 +1,31 @@
+import tkinter as tk
+import mysql.connector as sql
+con=sql.connect(host='localhost',user='root',passwd='manager',database='shop_user')
+c1=con.cursor()
+def item_update():
+    mas=tk.Tk()
+    group=tk.LabelFrame(mas,text='Item Update',padx=80,pady=60)
+    group.pack()
+    i_no=tk.DoubleVar(mas)
+    i_na=tk.StringVar(mas)
+    i_co=tk.DoubleVar(mas)
+    tk.Label(group,text='Item No').grid(row=1,column=2)
+    tk.Entry(group,textvariable=i_no).grid(row=1,column=8)
+    tk.Label(group,text='Item Name').grid(row=4,column=2)
+    tk.Entry(group,textvariable=i_na).grid(row=4,column=8)
+    tk.Label(group,text='Item cost').grid(row=6,column=2)
+    tk.Entry(group,textvariable=i_co).grid(row=6,column=8)
+    def update():
+        g1=i_no.get()
+        g2=i_na.get()
+        g3=i_co.get()
+        c1=con.cursor()
+        update=("insert into Items values(' "+str(g1)+" ',' "+str(g2)+" ',' "+str(g3)+" ')")
+        print(update)
+        c1.execute(update)
+        con.commit()
+        tk.Label(group,text='Account Created',bg='yellow').grid(row=9,column=3)
+    b=tk.Button(group,text='ADD',command=update).grid(row=10,column=5)
+    mas.mainloop()
+        
+item_update()
